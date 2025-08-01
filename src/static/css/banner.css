@@ -1,0 +1,255 @@
+/*
+  Copyright [2005] [anuar eduardo barrera yeeben]
+ 
+ Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+ 
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and limitations under the License.
+*/
+
+/* Reset básico */
+.banner-deportivo *,
+.banner-deportivo *::before,
+.banner-deportivo *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Banner principal */
+.banner-deportivo {
+  width: 100%;
+  height: 200px; /* Reducido para mejor control */
+  background: #1a1a1a;
+  color: white;
+  overflow: hidden;
+  bottom: 0;
+  left: 0;
+}
+
+/* Contenedor del carrusel */
+.banner-deportivo .carrusel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Elementos individuales (partidos) */
+.banner-deportivo .partido {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 20px;
+  background-color: transparent;
+  gap: 15px;
+  visibility: hidden; /* Inicialmente oculto */
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.banner-deportivo .partido.active {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.banner-deportivo .partido.prev {
+  visibility: visible;
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.banner-deportivo .partido.next {
+  visibility: visible;
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+/* Equipos */
+.banner-deportivo .equipo-local,
+.banner-deportivo .equipo-visitante {
+  font-weight: 500;
+  color: white;
+  font-size: 35px;
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px; /* Limita el ancho máximo */
+  min-width: 100px; /* Asegura un ancho mínimo */
+}
+
+/* Resultado */
+.banner-deportivo .resultado {
+  font-size: 35px;
+  color: #00ff88;
+  padding: 0 15px;
+  flex: 0 0 auto;
+  min-width: 60px;
+  text-align: center;
+  font-weight: bold;
+  position: relative; /* Para el indicador en vivo */
+}
+
+/* Icono del deporte */
+.banner-deportivo .deporte-icon {
+  font-size: 30px;
+  flex: 0 0 auto;
+  width: 32px;
+  text-align: center;
+}
+
+/* Estados de carga y error */
+.banner-deportivo .estado-carga,
+.banner-deportivo .estado-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 30px;
+  position: absolute;
+  opacity: 1;
+  background-color: rgba(26, 26, 26, 0.95);
+}
+
+.banner-deportivo .mensaje {
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+/* Animaciones */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Indicador en vivo */
+.resultado.en-vivo::before {
+  content: '●';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  color: #ff4444;
+  animation: parpadeo 1s infinite;
+}
+
+/* Partidos futuros */
+.partido-futuro {
+  background: rgba(0, 128, 255, 0.05);
+}
+
+.partido-futuro .resultado {
+  color: #888;
+}
+
+/* Hora del partido */
+.hora-partido {
+  font-size: 25px;
+  color: #00ff88;
+  padding-left: 15px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  flex: 0 0 auto;
+  min-width: 80px;
+}
+.fecha-partido {
+  font-size: 25px;
+  color: #00ff88;
+  padding-left: 15px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  flex: 0 0 auto;
+  min-width: 80px;
+}
+
+/* Estado de error */
+.estado-error {
+  color: #ff4444;
+}
+
+/* Mejora de la animación del carrusel */
+@keyframes slide-item {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  10%, 90% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+/*para laptops*/
+@media (min-width: 650px){
+  .carrusel{
+    position: center;
+  }
+}
+
+/* para moviles*/
+
+@media (max-width: 649px){
+  .banner-deportivo {
+    width: 100%;
+    height: 100px;
+  }
+  
+  .banner-deportivo .equipo-local,
+  .banner-deportivo .equipo-visitante {
+    font-size: 13px;
+    padding: 0 5px;
+    min-width: 5px;
+  }
+  
+  .banner-deportivo .resultado {
+    font-size: 13px;
+    padding: 0 5px;
+    min-width: 5px;
+  }
+  
+  .banner-deportivo .deporte-icon {
+  font-size: 8px;
+  width: 12px;
+  }
+  
+  .banner-deportivo .estado-carga,
+  .banner-deportivo .estado-error {
+    font-size: 13px;
+  }
+  
+  .hora-partido {
+    font-size: 13px;
+    min-width: 5px;
+  }
+  
+  .fecha-partido {
+    font-size: 13px;
+    min-width: 5px;
+  }
+  
+  resultado.en-vivo::before {
+  font-size: 3px;
+  }
+}

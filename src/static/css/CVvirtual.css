@@ -1,0 +1,376 @@
+/*
+  Copyright [2005] [anuar eduardo barrera yeeben]
+ 
+ Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+ 
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and limitations under the License.
+*/
+
+/* Estilo moderno minimalista con fondo negro */
+:root {
+  --color-bg: #121212;
+  --color-text: #ffffff;
+  --color-accent: #C9E4FF;
+  --color-secondary: #FFA069;
+  --color-surface: #1E1E1E;
+  --spacing-unit: 20px;
+}
+        
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+}
+        
+.container {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  min-height: 100vh;
+  }
+        
+/* Sidebar izquierda */
+.sidebar {
+  background-color: var(--color-surface);
+  padding: var(--spacing-unit);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+  }
+        
+.profile-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto var(--spacing-unit);
+  display: block;
+  border: 3px solid var(--color-accent);
+}
+        
+.section-title {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: var(--spacing-unit) 0 10px;
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: 5px;
+}
+        
+/* Skillbars para mostrar niveles */
+.skill-item {
+  margin-bottom: 15px;
+}
+        
+.skill-name {
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+        
+.skill-level {
+  height: 8px;
+  background-color: #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+        
+.skill-level-fill {
+  height: 100%;
+  background-color: var(--color-accent);
+}
+        
+.level-basic { width: 33%; }
+.level-intermediate { width: 66%; }
+.level-advanced { width: 100%; }
+        
+.skill-description {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Limita a 2 líneas */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer; /* Indica que es interactivo */
+  transition: all 0.3s ease; /* Suaviza la transición */
+}
+
+.skill-description:hover {
+  text-decoration: underline; /* Indica que es clickeable */
+}
+
+.skill-description.expanded {
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  max-height: none;
+}
+
+.pdf-download {
+  display: block;
+  margin-top: var(--spacing-unit);
+  padding: 10px 15px;
+  background-color: var(--color-accent);
+  color: #121212;
+  text-decoration: none;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+        
+.pdf-download:hover {
+  background-color: #00ffeb;
+}
+        
+/* Contenido principal */
+.main-content {
+  padding: var(--spacing-unit);
+}
+        
+.header {
+  margin-bottom: var(--spacing-unit);
+}
+        
+.name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text);
+}
+        
+.title {
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+.content-section {
+  margin-bottom: 40px;
+}
+        
+.content-title {
+  font-size: 1.8rem;
+  color: var(--color-secondary);
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-secondary);
+  padding-bottom: 10px;
+}
+        
+.experience-item, .project-item {
+  margin-bottom: 30px;
+}
+        
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.item-info {
+  flex-grow: 1;
+}
+        
+.item-title {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0;
+}
+        
+.item-subtitle {
+  color: #bbb;
+  margin: 0;
+}
+        
+.item-date {
+  color: var(--color-accent);
+  white-space: nowrap;
+  margin-left: 15px;
+}
+        
+.item-description {
+  margin-top: 10px;
+}
+
+/* Estilos base para botones */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Botón primario */
+.btn-primary {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+    border: 2px solid var(--color-secondary);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--color-secondary);
+    box-shadow: 0 0 10px rgba(var(--color-secondary-rgb), 0.3);
+}
+
+/* Botón secundario/desactivado */
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #888;
+    border: 2px solid #444;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Estilo de enlace dentro de botones */
+.btn a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Banner inferior */
+.banner {
+  grid-column: 1 / -1;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  padding: 15px var(--spacing-unit);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* boton flotante */
+.boton-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+}
+
+.boton-flotante:hover {
+    background-color: #0056b3;
+}
+
+@media print {
+  /* Oculta elementos que no deben aparecer en el PDF */
+  
+  .skill-description,
+  .boton-flotante,
+  .boton-flotante,
+  .pdf-download,
+  .btn,
+  a[href]:after {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: #000 !important;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.1;
+    font-size: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sidebar {
+    width: 40%;
+    padding: 20px;
+    background: #f3f3f3;
+    color: #000;
+    box-sizing: border-box;
+  }
+  
+  .main-content {
+    width: 60%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  h1.name {
+    font-size: 15px;
+    color: #222;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+  }
+
+  h2.content-title {
+    color: #000;
+    font-size: 13px;
+    margin-top: 30px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+  }
+
+  .skill-item,
+  .project-item {
+    margin-bottom: 13px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .item-title {
+    font-size: 10px;
+    font-weight: bold;
+    color: #000;
+  }
+
+  .item-subtitle,
+  .item-date,
+  .item-description {
+    color: #444;
+  }
+  
+  .banner {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #555;
+  }
+  
+  /* Elimina encabezados/pies del navegador al imprimir */
+  @page {
+    margin: 20mm;
+    size: A4;
+  }
+}

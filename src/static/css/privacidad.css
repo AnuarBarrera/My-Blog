@@ -1,0 +1,103 @@
+.cookie-float {
+  position: fixed;
+  bottom: 100px; /* deja espacio para el botón Inicio */
+  right: 20px;
+  background-color: #1e1e1e;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  max-width: 300px;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  display: none; /* JS lo activa si es necesario */
+  animation: slide-up 0.4s ease-out;
+}
+
+.cookie-float a {
+  color: #c9e4ff;
+  text-decoration: underline;
+}
+
+.cookie-float button {
+  margin-top: 10px;
+  background-color: #c9e4ff;
+  color: #121212;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cookie-float button:hover {
+  background-color: #a3d5ff;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* boton flotante */
+.boton-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+}
+
+.boton-flotante:hover {
+    background-color: #0056b3;
+}
+
+.legal-wrapper {
+  max-width: 800px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  color: #121212;
+  padding: 40px;
+  border-radius: 8px;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.8;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+.legal-wrapper h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #222;
+}
+
+.legal-wrapper h2 {
+  font-size: 20px;
+  margin-top: 30px;
+  color: #444;
+}
+
+.legal-wrapper p, .legal-wrapper li {
+  margin-bottom: 15px;
+}
+
+.legal-wrapper ul {
+  padding-left: 20px;
+}
+
+.legal-wrapper .fecha {
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+  margin-bottom: 30px;
+}
